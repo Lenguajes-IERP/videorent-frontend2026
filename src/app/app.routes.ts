@@ -1,3 +1,6 @@
 import { Routes } from '@angular/router';
+import { PeliculaInsertComponent } from './peliculas/pelicula-insert.component/pelicula-insert.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    { path: 'insertar-pelicula', component:  PeliculaInsertComponent},
+];
