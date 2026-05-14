@@ -30,6 +30,8 @@ export class PeliculaInsertComponent {
     this.actores.subscribe(actores => {
       this.actoresDisponibles = actores;
     });
+    this.actoresDisponibles.forEach(actor => 
+      console.log(`Actor disponible: ${actor.nombre} ${actor.apellidos}`));
   }
   ngOnInit(): void {
     

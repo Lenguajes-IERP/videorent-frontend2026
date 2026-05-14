@@ -1,0 +1,46 @@
+<div class="pelicula-list-container">
+  <h2>Catálogo de Películas</h2>
+
+  @if (peliculasSeleccionadas.length > 0) {
+    <div class="seleccion-info">
+      <span>{{ peliculasSeleccionadas.length }} película(s) seleccionada(s):</span>
+      <ul class="seleccionadas-lista">
+        @for (p of peliculasSeleccionadas; track p.id) {
+          <li>{{ p.titulo }}</li>
+        }
+      </ul>
+      <button class="btn-deseleccionar" (click)="deseleccionarTodas()">Deseleccionar todas</button>
+    </div>
+  }
+
+  <div class="cards-grid">
+    @for (pelicula of peliculas; track pelicula.id) {
+      <div
+        class="card"
+        [class.seleccionada]="pelicula.seleccionada"
+        (click)="toggleSeleccion(pelicula)"
+        role="button"
+        [attr.aria-pressed]="pelicula.seleccionada"
+        [attr.aria-label]="'Seleccionar ' + pelicula.titulo"
+        tabindex="0"
+        (keydown.enter)="toggleSeleccion(pelicula)"
+        (keydown.space)="toggleSeleccion(pelicula)"
+      >
+        <div class="card-check">
+          @if (pelicula.seleccionada) {
+            <span class="check-icon">✔</span>
+          }
+        </div>
+        <div class="card-portada" [style.background-color]="pelicula.color">
+          <span class="card-portada-titulo">{{ pelicula.titulo }}</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-titulo">{{ pelicula.titulo }}</h3>
+          <p class="card-meta">{{ pelicula.anio }} · {{ pelicula.genero }}</p>
+          <p class="card-director">Dir: {{ pelicula.director }}</p>
+          <p class="card-sinopsis">{{ pelicula.sinopsis }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>
