@@ -1,20 +1,21 @@
+/* Class selector for the header component */
 .app-header {
-	display: flex;
+	display: flex; /* Use flexbox for layout */
 	align-items: center;
 	justify-content: space-between;
-	padding: 12px 20px;
+	padding: 12px 20px;  /* top and bottom, left and right */
 	background: #0f172a;
 	color: #ffffff;
 }
 
 .app-header__title {
-	margin: 0;
+	margin: 0; /* Remove default margin */
 	font-size: 1.25rem;
 }
 
 .app-header__nav {
 	display: flex;
-	gap: 16px;
+	gap: 16px; /* Space between navigation links */
 }
 
 .app-header__nav a {

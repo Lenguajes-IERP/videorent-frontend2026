@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment'; // Import environment
+import { Pelicula } from '../domain/pelicula.model';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +18,16 @@ export class PeliculaService {
     return this.http.post<any>(this.apiUrl, pelicula);
   }
 
-  // Agregar otros métodos (ej., getPeliculas, getPeliculaById, updatePelicula, deletePelicula)
+  findMovies(titulo: string = '', genero: string = ''): Observable<Pelicula[]> {
+    const params = new HttpParams()
+      .set('titulo', titulo ?? '')
+      .set('genero', genero ?? '');
+
+    return this.http
+      .get<Pelicula[] | null>(this.apiUrl, { params })
+      .pipe(map(response => response ?? []));
+  }
+
+    // TODO Agregar otros métodos (ej., getPeliculas, getPeliculaById, updatePelicula, deletePelicula)
 
 }
