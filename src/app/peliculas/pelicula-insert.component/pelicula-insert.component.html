@@ -5,7 +5,7 @@
     <select id="generoSelect">
       <!--The async pipe makes rendering values emitted from the Observable easier-->
       @for (genero of generos | async; track genero.id) {
-        <option [value]="genero.id">{{ genero.nombre }}</option>
+        <option [value]="genero.id">{{ genero.nombreGenero }}</option>
       }
     </select>
   <div>

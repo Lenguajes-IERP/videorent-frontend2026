@@ -1,8 +1,8 @@
 export class Genero {
     id?:number;
-    nombre:string;
+    nombreGenero:string;
     constructor(id?:number, nombre?:string){
         this.id = id;
-        this.nombre = nombre || '';
+        this.nombreGenero = nombre || '';
     }
 }

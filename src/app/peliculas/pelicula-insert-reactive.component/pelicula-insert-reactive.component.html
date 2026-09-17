@@ -29,7 +29,7 @@
     <select id="genero" formControlName="genero">
       <option [ngValue]="null" disabled>Seleccione un género</option>
       @for (genero of generos; track genero.id) {
-        <option [ngValue]="genero.id">{{ genero.nombre }}</option>
+        <option [ngValue]="genero.id">{{ genero.nombreGenero }}</option>
       }
     </select>
     @if (peliculaForm.get('genero')?.invalid && (peliculaForm.get('genero')?.dirty || peliculaForm.get('genero')?.touched)) {

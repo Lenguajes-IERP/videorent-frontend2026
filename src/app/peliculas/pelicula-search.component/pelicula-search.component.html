@@ -2,18 +2,18 @@
   <header class="hero">
     <p class="eyebrow">Catálogo</p>
     <h2>Búsqueda de películas</h2>
-    <p>Filtra por título y género usando <strong>findMovies</strong>.</p>
+    <p>Filtra por título y género.</p>
   </header>
 
   <form class="search-form" [formGroup]="searchForm" (ngSubmit)="buscar()">
     <label class="field">
       <span>Título</span>
-      <input type="text" formControlName="titulo" placeholder="Ej. Matrix" />
+      <input type="text" formControlName="titulo" placeholder="Ej. Women" />
     </label>
 
     <label class="field">
       <span>Género</span>
-      <input type="text" formControlName="genero" placeholder="Ej. Ciencia ficción" />
+      <input type="text" formControlName="genero" placeholder="Ej. Drama" />
     </label>
 
     <div class="actions">
@@ -44,7 +44,7 @@
             @for (pelicula of resultados(); track trackByPeliculaId($index, pelicula)) {
               <tr>
                 <td>{{ pelicula.titulo }}</td>
-                <td>{{ pelicula.genero.nombre || 'Sin género' }}</td>
+                <td>{{ pelicula.genero.nombreGenero || 'Sin género' }}</td>
               </tr>
             }
           </tbody>

@@ -27,7 +27,5 @@ export class PeliculaService {
       .get<Pelicula[] | null>(this.apiUrl, { params })
       .pipe(map(response => response ?? []));
   }
-
     // TODO Agregar otros métodos (ej., getPeliculas, getPeliculaById, updatePelicula, deletePelicula)
-
 }
